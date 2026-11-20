@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { recordVisit } from "@/lib/control.functions";
+import { EVENT_START, EVENT_TIME } from "@/lib/event";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { QRCodeSVG } from "qrcode.react";
@@ -61,7 +64,7 @@ export const Route = createFileRoute("/")({
 type Stage = "intro" | "access" | "validating" | "welcome" | "experience";
 interface GuestData { nombre: string; rol: "adulto" | "joven" }
 
-const EVENT_DATE = new Date("2027-01-01T20:30:00-03:00");
+const EVENT_DATE = new Date(EVENT_START);
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Oga+Guasu+Salon+de+Eventos";
 const WHATSAPP_NUMBER = "19313275485";
 const GIFT_ALIAS = "CI.7.355.366";
@@ -90,6 +93,7 @@ function warm(url: string) {
 }
 
 function Index() {
+  const registerVisit = useServerFn(recordVisit);
   const [stage, setStage] = useState<Stage>("intro");
   const [booted, setBooted] = useState(false);
 
@@ -134,7 +138,10 @@ function Index() {
       <AnimatePresence mode="wait" initial={false}>
         {booted && stage === "intro" && <IntroScreen key="intro" onEnter={() => setStage("access")} />}
         {stage === "access" && (
-          <AccessScreen key="access" onSubmit={(m) => { setGuest({ nombre: m.nombre, rol: m.rol }); setStage("validating"); }} />
+          <AccessScreen key="access" onSubmit={(m) => {
+            setGuest({ nombre: m.nombre, rol: m.rol }); setStage("validating");
+            void registerVisit({ data: { name: m.nombre, eventId: crypto.randomUUID() } }).catch(() => {});
+          }} />
         )}
         {stage === "validating" && <ValidatingScreen key="val" onDone={() => setStage("welcome")} />}
         {stage === "welcome" && <WelcomeScreen key="wel" guest={guest} onContinue={() => setStage("experience")} />}
@@ -338,7 +345,7 @@ function IntroScreen({ onEnter }: { onEnter: () => void }) {
       {/* 1.1s — THE MILE EXPERIENCE */}
       <motion.img
         src={wordmark.url} alt="MILE WORLD — The Mile Experience"
-        className="mt-5 w-[84vw] max-w-[380px] object-contain"
+        className="mt-5 w-full max-w-[260px] object-contain"
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.92 }}
         transition={{ delay: 1.1, duration: 0.9, ease: EASE }}
@@ -643,7 +650,7 @@ function Hero() {
 
       <motion.img
         src={wordmark.url} alt="MILE WORLD"
-        className="w-[84vw] max-w-[440px] object-contain"
+        className="w-full max-w-[220px] object-contain"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.5, ease: [0.22, 0.9, 0.3, 1] }}
@@ -776,7 +783,7 @@ function VipPass({ guest }: { guest: GuestData }) {
       label("FECHA", 90, detailsY);
       label("APERTURA", 580, detailsY);
       value("01 · 01 · 27", 90, detailsY + 56);
-      value("20:30 HS", 580, detailsY + 56);
+      value(EVENT_TIME.toUpperCase(), 580, detailsY + 56);
       label("LUGAR", 90, detailsY + 145);
       value("OGA GUASU · SALÓN DE EVENTOS", 90, detailsY + 201);
       spaced.letterSpacing = "0px";
@@ -876,7 +883,7 @@ function VipPass({ guest }: { guest: GuestData }) {
 
             <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4">
               <PassRow label="Fecha" value="01 · 01 · 27" />
-              <PassRow label="Apertura" value="20:30 hs" />
+              <PassRow label="Apertura" value={EVENT_TIME} />
               <PassRow label="Lugar" value="Oga Guasu · Salón de Eventos" wide />
             </div>
 

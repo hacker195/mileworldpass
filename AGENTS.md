@@ -10,3 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Treat the invitation as a mobile-first experience; avoid continuous scroll transforms, full-screen filters, and more than two simultaneous videos because phone smoothness is the primary constraint.
+- Keep event start and display time in a shared client-safe module so countdown and exported passes stay consistent.
+- Store visit events in Cloud through a narrow server function; validate guest names against the roster and use event UUIDs for idempotency without delaying the invitation.
+- Gate all visit statistics on the server with an encrypted shared-PIN session; credentials stay in server secrets and visit tables permit service-role access only.
+- Aggregate visit counts in SQL and merge with the canonical roster to include zero-visit guests; refresh the private panel only while visible.
