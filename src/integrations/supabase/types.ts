@@ -21,6 +21,7 @@ export type Database = {
           id: string
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           access_code: string
           guest_name: string
@@ -41,7 +42,7 @@ export type Database = {
     }
     Functions: {
       invitation_visit_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           guest_name: string
           last_visit: string
