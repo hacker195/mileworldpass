@@ -656,46 +656,6 @@
     ]
   },
   {
-    "id": 51,
-    "accessCode": "MW051",
-    "integrantes": [
-      {
-        "nombre": "Izzy Grass",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
-    "id": 52,
-    "accessCode": "MW052",
-    "integrantes": [
-      {
-        "nombre": "Talia de la Cruz",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
-    "id": 53,
-    "accessCode": "MW053",
-    "integrantes": [
-      {
-        "nombre": "Lara Georgia",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
-    "id": 54,
-    "accessCode": "MW054",
-    "integrantes": [
-      {
-        "nombre": "Gracie Moore",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
     "id": 55,
     "accessCode": "MW055",
     "integrantes": [
@@ -1192,40 +1152,6 @@
     ]
   },
   {
-    "id": 103,
-    "accessCode": "MW103",
-    "integrantes": [
-      {
-        "nombre": "Studio Sanchez",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
-    "id": 104,
-    "accessCode": "MW104",
-    "integrantes": [
-      {
-        "nombre": "Nathy Kallus",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
-    "id": 105,
-    "accessCode": "MW105",
-    "integrantes": [
-      {
-        "nombre": "Roque Chaparro",
-        "rol": "adulto"
-      },
-      {
-        "nombre": "Rosa Vogler",
-        "rol": "adulto"
-      }
-    ]
-  },
-  {
     "id": 106,
     "accessCode": "MW106",
     "integrantes": [
@@ -1265,6 +1191,20 @@
     "integrantes": [
       {
         "nombre": "Angela Gamarra",
+        "rol": "adulto"
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "accessCode": "MW110",
+    "integrantes": [
+      {
+        "nombre": "Soledad Noguera",
+        "rol": "adulto"
+      },
+      {
+        "nombre": "Fabio Florentin",
         "rol": "adulto"
       }
     ]
